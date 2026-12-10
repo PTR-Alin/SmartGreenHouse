@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "author": "Petre Alin Teodor / Mario Pascu / Mazgarean Andrei / Carja Paul",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": -30,
+      "left": 175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -65,
+      "left": -175,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "50"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 122,
+      "left": -112,
+      "rotate": 90,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": 260,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_temp_hi",
+      "top": -130,
+      "left": 680,
+      "attrs": {
+        "color": "red",
+        "label": "TEMP PREA MARE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_temp_hi",
+      "top": -102,
+      "left": 560,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_temp_lo",
+      "top": -30,
+      "left": 680,
+      "attrs": {
+        "color": "blue",
+        "label": "TEMP PREA MICA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_temp_lo",
+      "top": -2,
+      "left": 560,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_hum_hi",
+      "top": 70,
+      "left": 680,
+      "attrs": {
+        "color": "yellow",
+        "label": "UMIDITATE PREA MARE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_hum_hi",
+      "top": 98,
+      "left": 560,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_hum_lo",
+      "top": 170,
+      "left": 680,
+      "attrs": {
+        "color": "orange",
+        "label": "UMIDITATE PREA MICA"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_hum_lo",
+      "top": 198,
+      "left": 560,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "dht1:VCC",
+      "nucleo:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "nucleo:GND.3",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "nucleo:PA4",
+      "green",
+      []
+    ],
+    [
+      "r1:1",
+      "dht1:SDA",
+      "orange",
+      []
+    ],
+    [
+      "r1:2",
+      "dht1:VCC",
+      "red",
+      []
+    ],
+    [
+      "keypad1:R1",
+      "nucleo:PA0",
+      "green",
+      []
+    ],
+    [
+      "keypad1:R2",
+      "nucleo:PA1",
+      "green",
+      []
+    ],
+    [
+      "keypad1:R3",
+      "nucleo:PA6",
+      "green",
+      []
+    ],
+    [
+      "keypad1:R4",
+      "nucleo:PA7",
+      "green",
+      []
+    ],
+    [
+      "keypad1:C1",
+      "nucleo:PB3",
+      "blue",
+      []
+    ],
+    [
+      "keypad1:C2",
+      "nucleo:PB4",
+      "blue",
+      []
+    ],
+    [
+      "keypad1:C3",
+      "nucleo:PB5",
+      "blue",
+      []
+    ],
+    [
+      "keypad1:C4",
+      "nucleo:PB6",
+      "blue",
+      []
+    ],
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "blue",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB0.1",
+      "r_temp_hi:1",
+      "red",
+      []
+    ],
+    [
+      "r_temp_hi:2",
+      "led_temp_hi:A",
+      "red",
+      []
+    ],
+    [
+      "led_temp_hi:C",
+      "nucleo:GND.5",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB1",
+      "r_temp_lo:1",
+      "blue",
+      []
+    ],
+    [
+      "r_temp_lo:2",
+      "led_temp_lo:A",
+      "blue",
+      []
+    ],
+    [
+      "led_temp_lo:C",
+      "nucleo:GND.5",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB2",
+      "r_hum_hi:1",
+      "yellow",
+      []
+    ],
+    [
+      "r_hum_hi:2",
+      "led_hum_hi:A",
+      "yellow",
+      []
+    ],
+    [
+      "led_hum_hi:C",
+      "nucleo:GND.5",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB7",
+      "r_hum_lo:1",
+      "orange",
+      []
+    ],
+    [
+      "r_hum_lo:2",
+      "led_hum_lo:A",
+      "orange",
+      []
+    ],
+    [
+      "led_hum_lo:C",
+      "nucleo:GND.5",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
